@@ -43,28 +43,6 @@ public class Flower extends BouquetItem {
         return flowerType;
     }
 
-    public void viewFlowers() {
-        System.out.println("Available Flowers: Roses, Sunflowers, Tulips, Orchids, Lilies");
-    }
-
-    public void customizeBouquet() {
-        this.flowerType = "";
-        this.quantity = 0;
-        setName("");
-        setPrice(0.0);
-    }
-
-    public void customizeBouquet(String flowerType, int quantity, double unitPrice) {
-        this.flowerType = (flowerType == null) ? "" : flowerType.trim();
-        this.quantity = validateQuantity(quantity);
-        setName(this.flowerType);
-        setPrice(unitPrice);
-    }
-
-    public String getFlowerType() {
-        return flowerType;
-    }
-
     public void setFlowerType(String flowerType) {
         this.flowerType = (flowerType == null) ? "" : flowerType.trim();
         setName(this.flowerType);
