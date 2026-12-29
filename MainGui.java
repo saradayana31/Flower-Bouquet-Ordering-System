@@ -1,7 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
 
-public class MainGUI extends JFrame {
+public class MainGui extends JFrame {
     private Flower flower;
     private BouquetSize bouquetSize;
     private Wrapping wrapping;
@@ -18,7 +18,7 @@ public class MainGUI extends JFrame {
     private JTextArea customerSummaryArea;
     private JTextArea staffOrdersArea;
 
-    public MainGUI() {
+    public MainGui() {
         flower = new Flower("Roses", 1, 5.00);
         bouquetSize = new BouquetSize("Small", 10.00);
         wrapping = new Wrapping("Kraft Paper", 5.00);
@@ -43,10 +43,10 @@ public class MainGUI extends JFrame {
 
         JPanel formPanel = new JPanel(new GridLayout(6, 2, 8, 8));
 
-        flowerCombo = new JComboBox<>(new String[]{"Roses", "Sunflowers", "Tulips", "Orchids", "Lilies"});
+        flowerCombo = new JComboBox<>(new String[] { "Roses", "Sunflowers", "Tulips", "Orchids", "Lilies" });
         qtySpinner = new JSpinner(new SpinnerNumberModel(1, 1, 100, 1));
-        sizeCombo = new JComboBox<>(new String[]{"Small", "Medium", "Large"});
-        wrapCombo = new JComboBox<>(new String[]{"Kraft Paper", "Korean Style", "Transparent Wrapping"});
+        sizeCombo = new JComboBox<>(new String[] { "Small", "Medium", "Large" });
+        wrapCombo = new JComboBox<>(new String[] { "Kraft Paper", "Korean Style", "Transparent Wrapping" });
         cardCheckBox = new JCheckBox("Add Greeting Card (+RM 5.00)");
         messageField = new JTextField();
         messageField.setEnabled(false);
@@ -122,7 +122,8 @@ public class MainGUI extends JFrame {
         bouquetSize.selectSize(selectedSize, getSizePrice(selectedSize));
 
         String selectedWrap = (String) wrapCombo.getSelectedItem();
-        wrapping.selectWrapping(selectedWrap, getWrapPrice(selectedWrap));
+        wrapping.setWrapStyle(selectedWrap);
+        wrapping.setPrice(getWrapPrice(selectedWrap));
 
         boolean hasCard = cardCheckBox.isSelected();
         greetingCard.addGreetingCard(hasCard, messageField.getText(), hasCard ? 5.00 : 0.0);
@@ -139,11 +140,10 @@ public class MainGUI extends JFrame {
         refreshStaffOrdersView();
 
         JOptionPane.showMessageDialog(
-            this,
-            "Order confirmed and sent to Shop Staff!",
-            "Order Submitted",
-            JOptionPane.INFORMATION_MESSAGE
-        );
+                this,
+                "Order confirmed and sent to Shop Staff!",
+                "Order Submitted",
+                JOptionPane.INFORMATION_MESSAGE);
     }
 
     private void refreshStaffOrdersView() {
@@ -151,42 +151,56 @@ public class MainGUI extends JFrame {
         int index = 1;
         for (BouquetOrder o : system.getSubmittedOrders()) {
             allOrders.append("=== Order #").append(index++).append(" ===\n")
-                     .append(o.getSummary())
-                     .append("\n\n");
+                    .append(o.getSummary())
+                    .append("\n\n");
         }
         staffOrdersArea.setText(allOrders.toString());
     }
 
     private double getFlowerUnitPrice(String type) {
         switch (type) {
-            case "Roses": return 5.00;
-            case "Sunflowers": return 6.00;
-            case "Tulips": return 5.50;
-            case "Orchids": return 8.00;
-            case "Lilies": return 7.00;
-            default: return 5.00;
+            case "Roses":
+                return 5.00;
+            case "Sunflowers":
+                return 6.00;
+            case "Tulips":
+                return 5.50;
+            case "Orchids":
+                return 8.00;
+            case "Lilies":
+                return 7.00;
+            default:
+                return 5.00;
         }
     }
 
     private double getSizePrice(String size) {
         switch (size) {
-            case "Small": return 10.00;
-            case "Medium": return 20.00;
-            case "Large": return 35.00;
-            default: return 10.00;
+            case "Small":
+                return 10.00;
+            case "Medium":
+                return 20.00;
+            case "Large":
+                return 35.00;
+            default:
+                return 10.00;
         }
     }
 
     private double getWrapPrice(String wrap) {
         switch (wrap) {
-            case "Kraft Paper": return 5.00;
-            case "Korean Style": return 10.00;
-            case "Transparent Wrapping": return 4.00;
-            default: return 5.00;
+            case "Kraft Paper":
+                return 5.00;
+            case "Korean Style":
+                return 10.00;
+            case "Transparent Wrapping":
+                return 4.00;
+            default:
+                return 5.00;
         }
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new MainGUI().setVisible(true));
+        SwingUtilities.invokeLater(() -> new MainGui().setVisible(true));
     }
 }

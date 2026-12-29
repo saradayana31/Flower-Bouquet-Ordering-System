@@ -1,8 +1,8 @@
-public class BouquetOrder {
+public class tempCodeRunnerFile {
     private double totalPrice;
     private String orderSummary;
 
-    public BouquetOrder() {
+    public tempCodeRunnerFile() {
         this.totalPrice = 0.0;
         this.orderSummary = "";
     }

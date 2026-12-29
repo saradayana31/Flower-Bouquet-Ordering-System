@@ -17,7 +17,7 @@ public class Main {
                 return;
             }
 
-            MainGUI mainGui = new MainGUI();
+            MainGui mainGui = new MainGui();
             mainGui.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
             mainGui.addWindowListener(new java.awt.event.WindowAdapter() {
                 @Override
@@ -39,7 +39,7 @@ public class Main {
     }
 
     private static int showLaunchDialog() {
-        Object[] options = {"Mula Aplikasi", "Lihat Constraints", "Keluar"};
+        Object[] options = { "Mula Aplikasi", "Lihat Constraints", "Keluar" };
         JOptionPane pane = new JOptionPane(
                 "Flower Bouquet Ordering System\n"
                         + "Titik masuk utama (Main.java) — lancarkan MainGUI?",
@@ -47,16 +47,17 @@ public class Main {
                 JOptionPane.YES_NO_CANCEL_OPTION,
                 null,
                 options,
-                options[0]
-        );
+                options[0]);
 
         JDialog dialog = pane.createDialog(null, "Kawalan Aplikasi");
         dialog.setModal(true);
         dialog.setVisible(true);
 
         Object selected = pane.getValue();
-        if (selected == options[0]) return JOptionPane.YES_OPTION;
-        if (selected == options[1]) return JOptionPane.NO_OPTION;
+        if (selected == options[0])
+            return JOptionPane.YES_OPTION;
+        if (selected == options[1])
+            return JOptionPane.NO_OPTION;
         return JOptionPane.CANCEL_OPTION;
     }
 
@@ -68,8 +69,7 @@ public class Main {
                         + "• Kad ucapan menambah RM 5.00 jika dipilih.\n"
                         + "• Tempahan yang disahkan direkodkan ke tab Shop Staff View.",
                 "Project Constraints",
-                JOptionPane.INFORMATION_MESSAGE
-        );
+                JOptionPane.INFORMATION_MESSAGE);
     }
 
     private static void showExitDialog() {
@@ -77,7 +77,6 @@ public class Main {
                 null,
                 "Aplikasi telah ditutup.",
                 "Keluar",
-                JOptionPane.PLAIN_MESSAGE
-        );
+                JOptionPane.PLAIN_MESSAGE);
     }
 }
