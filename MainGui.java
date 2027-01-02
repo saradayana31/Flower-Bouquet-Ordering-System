@@ -51,6 +51,10 @@ public class MainGui extends JFrame {
     private JCheckBox[] flowerChecks;
     private JCheckBox[] sizeChecks;
     private JCheckBox[] wrapChecks;
+    private ButtonGroup sizeGroup;
+    private ButtonGroup wrapGroup;
+    private boolean isResetting = false;
+
     private JSpinner qtySpinner;
     private JCheckBox cardCheckBox;
     private JTextField messageField;
@@ -140,7 +144,7 @@ public class MainGui extends JFrame {
         sizeGrid.setAlignmentX(Component.LEFT_ALIGNMENT);
         // [ARRAY] Checkbox saiz sejambak (pilihan tunggal)
         sizeChecks = new JCheckBox[sizeOptions.length];
-        ButtonGroup sizeGroup = new ButtonGroup();
+        sizeGroup = new ButtonGroup();
         for (int i = 0; i < sizeOptions.length; i++) {
             BouquetOption opt = sizeOptions[i];
             JCheckBox cb = new JCheckBox(
@@ -170,7 +174,7 @@ public class MainGui extends JFrame {
         wrapGrid.setAlignmentX(Component.LEFT_ALIGNMENT);
         // [ARRAY] Checkbox wrapping (pilihan tunggal)
         wrapChecks = new JCheckBox[wrapOptions.length];
-        ButtonGroup wrapGroup = new ButtonGroup();
+        wrapGroup = new ButtonGroup();
         for (int i = 0; i < wrapOptions.length; i++) {
             BouquetOption opt = wrapOptions[i];
             JCheckBox cb = new JCheckBox(
@@ -305,6 +309,9 @@ public class MainGui extends JFrame {
     }
 
     private void ensureAtLeastOneFlower() {
+        if (isResetting) {
+            return;
+        }
         for (JCheckBox cb : flowerChecks) {
             if (cb.isSelected()) {
                 return;
@@ -494,7 +501,33 @@ public class MainGui extends JFrame {
     }
 
     private void resetSummaryAfterOrder() {
+        isResetting = true;
+        try {
+            for (JCheckBox cb : flowerChecks) {
+                cb.setSelected(false);
+            }
+            sizeGroup.clearSelection();
+            wrapGroup.clearSelection();
+        } finally {
+            isResetting = false;
+        }
+
+        qtySpinner.setValue(1);
+        cardCheckBox.setSelected(false);
+        messageField.setText("");
+        messageField.setEnabled(false);
+        charCountLabel.setText("0/" + MAX_GREETING_CHARS);
+
+        totalLabel.setText("Total Price : RM 0.00");
+        lastFlowerBreakdown = "";
         customerSummaryArea.setText("");
+
+        flower.customizeBouquet("", 1, 0.0);
+        bouquetSize.selectSize("Small", 0.0);
+        wrapping.setWrapStyle("Standard Paper");
+        wrapping.setPrice(0.0);
+        greetingCard.addGreetingCard(false, "", 0.0);
+
         resetBtn.setEnabled(false);
     }
 
